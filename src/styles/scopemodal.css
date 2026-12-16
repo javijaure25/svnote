@@ -1,0 +1,499 @@
+.smod-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.smod-modal {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  width: min(92vw, 1100px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+.smod-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  flex-shrink: 0;
+}
+
+.smod-header-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.smod-header-formula {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.smod-header-cond {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.smod-yield-badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--color-bg-subtle);
+  color: var(--text-muted);
+}
+
+.smod-yield-badge.good {
+  background: var(--color-accent-bg);
+  color: var(--color-accent-text);
+}
+
+.smod-close-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.smod-close-btn:hover {
+  background: var(--bg-hover);
+}
+
+/* Body */
+.smod-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Left panel */
+.smod-left {
+  width: 240px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-panel);
+  overflow-y: auto;
+}
+
+.smod-svg-box {
+  width: 100%;
+  height: 150px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.smod-no-svg {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.smod-smiles {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smod-smiles:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.smod-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.smod-field-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.smod-field-row label {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 52px;
+  flex-shrink: 0;
+}
+
+.smod-field-row input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 12px;
+  color: var(--text);
+  background: white;
+  outline: none;
+}
+
+.smod-field-row input:focus {
+  border-color: var(--accent);
+}
+
+.smod-field-static {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.smod-field-auto {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.smod-autofill-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0 2px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Right panel */
+.smod-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+}
+
+.smod-tabs-bar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  flex-shrink: 0;
+  gap: 0;
+  padding: 0 4px;
+}
+
+.smod-tab {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s;
+  margin-bottom: -1px;
+}
+
+.smod-tab:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.smod-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 500;
+}
+
+.smod-tab-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  height: 100%;
+  padding: 14px;
+}
+
+/* ── smod dynamic tab controls ── */
+.smod-tab-icon-btn {
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1;
+  margin-bottom: -1px;
+}
+.smod-tab-icon-btn:hover { color: var(--text); background: var(--bg-hover); }
+
+.smod-tab-dropdown {
+  background: var(--bg-panel);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  min-width: 160px;
+  padding: 4px;
+}
+
+.smod-tab-drop-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text);
+  border-radius: 4px;
+}
+.smod-tab-drop-item:hover { background: var(--bg-hover); }
+
+.smod-tab-drop-empty {
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.smod-manage-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 10px 4px;
+}
+
+.smod-manage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  gap: 16px;
+  border-radius: 4px;
+}
+
+.smod-manage-row:hover {
+  background: var(--bg-hover);
+}
+
+.smod-manage-label {
+  font-size: 12px;
+  color: var(--text);
+  flex: 1;
+}
+
+.smod-manage-del {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 2px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+}
+
+.smod-manage-del:hover {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+/* ── Scope reaction data ── */
+.scope-rxn-picker {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.scope-rxn-picker-title {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.scope-rxn-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  align-items: flex-start;
+}
+.scope-rxn-entry-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+.scope-rxn-entry-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+.scope-rxn-entry-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.scope-rxn-entry-meta  { font-size: 11px; color: var(--text-muted); }
+.scope-rxn-scratch-btn {
+  padding: 6px 12px;
+  border: 0.5px dashed var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-muted);
+  align-self: flex-start;
+}
+.scope-rxn-scratch-btn:hover { background: var(--bg-hover); }
+.scope-rxn-table { display: flex; flex-direction: column; }
+.scope-rxn-re-inherit {
+  padding: 4px 10px;
+  border: 0.5px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+.scope-rxn-re-inherit:hover { background: var(--bg-hover); }
+
+/* Notes */
+.smod-notes-text {
+  width: 100%;
+  min-height: 200px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 13px;
+  color: var(--text);
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+  line-height: 1.7;
+}
+
+.smod-notes-text:focus {
+  border-color: var(--accent);
+}
+
+/* Footer */
+.smod-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+  flex-shrink: 0;
+}
+
+.smod-btn-secondary {
+  padding: 6px 14px;
+  font-size: 13px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.smod-btn-secondary:hover {
+  background: var(--bg-hover);
+}
+
+.smod-btn-primary {
+  padding: 6px 16px;
+  font-size: 13px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.smod-btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+/* Spectrum bar */
+.sv-jdx-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+/* Ficha lateral (Scope): panel a la derecha, toda la altura */
+.smod-overlay--sheet {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+  background: rgba(31, 30, 27, 0.2);
+}
+.smod-overlay--sheet .smod-modal {
+  width: min(820px, 94vw);
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+}
+.smod-nav { display: flex; align-items: center; gap: 2px; margin-right: var(--space-2); }
+.smod-nav-pos { font-family: var(--font-mono); font-size: var(--text-12); color: var(--color-text-secondary); min-width: 44px; text-align: center; }
+.smod-nav .smod-close-btn[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.smod-nav .smod-close-btn[aria-disabled="true"]:hover { background: transparent; }
+
+/* Sin barra de scroll horizontal en la columna de la estructura */
+.smod-left { overflow-x: hidden; min-width: 0; }
+.smod-svg-box, .smod-svg-box svg { max-width: 100%; }
+.smod-smiles { overflow-wrap: anywhere; word-break: break-all; }
+.smod-field-row { min-width: 0; }
+.smod-field-row input { min-width: 0; }
+
+/* En la ficha lateral, UNA sola barra de scroll (la del cuerpo); la barra de pestañas
+   se queda arriba al bajar. */
+.smod-overlay--sheet .smod-body { overflow-y: auto; align-items: stretch; }
+.smod-overlay--sheet .smod-left { overflow: visible; }
+.smod-overlay--sheet .smod-right { overflow: visible; min-width: 0; }
+.smod-overlay--sheet .smod-tabs-bar { position: sticky; top: 0; z-index: 2; background: white; overflow-y: hidden; }
+.smod-overlay--sheet .smod-tab-content { overflow: visible; height: auto; flex: none; }

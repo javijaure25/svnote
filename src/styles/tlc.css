@@ -1,0 +1,10 @@
+.tlc { display: flex; flex-direction: column; gap: 12px; }
+.tlc-conditions { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.tlc-field { display: flex; flex-direction: column; gap: 3px; }
+.tlc-field label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-muted); }
+.tlc-field input, .tlc-field select { border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px; font-size: 12px; color: var(--text); }
+.tlc-field input:focus { border-color: var(--accent); }
+.tlc-spots-section, .tlc-photo-section { display: flex; flex-direction: column; gap: 6px; }
+.tlc-section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }
+.tlc-photo-wrapper { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.tlc-photo { max-height: 280px; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius); object-fit: contain; }

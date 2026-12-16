@@ -1,0 +1,62 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-body {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  position: relative;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Único contenedor con scroll vertical de la zona derecha.
+   Ocupa todo el alto disponible bajo TopBar + Tabs (y sobre StatusBar):
+   equivale al "100vh" de la ventana menos esas barras fijas. */
+.main-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor {
+  flex: none;
+  background: var(--bg);
+}
+
+/* Vistas a pantalla completa (inventario, proyecto, espectro, buscador):
+   mantienen su propio layout de alto completo, sin BottomPanel. */
+.editor--fill {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Sin height ni overflow: si no, el sticky de .panel-tabs dejaría de funcionar
+   y aparecería un segundo scroll. */
+.bottom-panel {
+  flex: none;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border);
+}
+

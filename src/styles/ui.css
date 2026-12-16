@@ -1,0 +1,156 @@
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-field);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-13);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ui-btn:hover { background: var(--color-bg-hover); }
+.ui-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ui-btn-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #FFFFFF;
+}
+.ui-btn-primary:hover { background: var(--color-accent-hover); }
+.ui-btn-danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #FFFFFF;
+}
+.ui-btn-danger:hover { filter: brightness(0.92); background: var(--color-danger); }
+.ui-btn-ghost { border-color: transparent; background: transparent; }
+
+.ui-field-label {
+  display: block;
+  font-size: var(--text-12);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+  white-space: pre-line;
+}
+.ui-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-field) !important;
+  border-radius: var(--radius-control);
+  background: var(--color-bg) !important;
+  font-size: var(--text-14);
+  color: var(--color-text);
+}
+
+.ui-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(31, 30, 27, 0.35);
+}
+.ui-dialog {
+  width: 100%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-dialog);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: calc(100vh - 2 * var(--space-4));
+  overflow: auto;
+}
+.ui-dialog-title {
+  font-size: var(--text-17);
+  font-weight: 600;
+  color: var(--color-text);
+}
+.ui-dialog-body { display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--text-14); }
+.ui-dialog-msg { color: var(--color-text); line-height: 1.5; white-space: pre-line; }
+.ui-dialog-details {
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--color-text-secondary);
+  font-size: var(--text-13);
+  line-height: 1.6;
+}
+.ui-dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }
+
+.ui-popover {
+  position: fixed;
+  z-index: 2500;
+  min-width: 180px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-popover);
+  padding: var(--space-2);
+}
+.ui-popover-title {
+  font-size: var(--text-11);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  padding: var(--space-1) var(--space-2) var(--space-2);
+}
+.ui-popover-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-chip);
+  font-size: var(--text-13);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.ui-popover-item:hover, .ui-popover-item.active { background: var(--color-bg-hover); }
+
+.ui-toast-stack {
+  position: fixed;
+  right: var(--space-5);
+  bottom: calc(var(--space-5) + 24px);
+  z-index: 3500;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(420px, calc(100vw - 2 * var(--space-5)));
+}
+.ui-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px var(--space-3) 10px var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-text);
+  color: #FFFFFF;
+  font-size: var(--text-13);
+  box-shadow: var(--shadow-popover);
+  border-left: 4px solid var(--color-text-secondary);
+}
+.ui-toast-success { border-left-color: var(--color-logo); }
+.ui-toast-error   { border-left-color: #F97066; }
+.ui-toast-warning { border-left-color: #F7B955; }
+.ui-toast-msg { flex: 1; line-height: 1.4; }
+.ui-toast-undo {
+  font-weight: 600;
+  color: #9FE0C4;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-chip);
+}
+.ui-toast-undo:hover { background: rgba(255, 255, 255, 0.1); }
+.ui-toast-close { color: rgba(255, 255, 255, 0.7); display: inline-flex; padding: 2px; border-radius: 4px; }
+.ui-toast-close:hover { color: #FFFFFF; }

@@ -1,0 +1,10 @@
+.kin { display: flex; flex-direction: column; gap: 10px; }
+.kin-controls { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.kin-field { display: flex; align-items: center; gap: 8px; }
+.kin-field label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+.kin-field select { border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px; font-size: 12px; }
+.kin-order-btns { display: flex; gap: 4px; }
+.kin-order-btn { padding: 4px 12px; border: 1px solid var(--border); border-radius: 4px; background: white; font-size: 12px; color: var(--text); cursor: pointer; }
+.kin-order-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+.kin-results { display: flex; gap: 20px; flex-wrap: wrap; padding: 8px 12px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); font-size: 13px; color: var(--text); }
+.kin-chart { border: 1px solid var(--border); border-radius: var(--radius); background: white; padding: 8px 4px 0; }

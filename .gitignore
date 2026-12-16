@@ -1,0 +1,80 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# SVNote
+.env.local
+.claude/
+src.zip
+
+# Datos locales de SVNote (Ronda 7) — nunca al repositorio
+datos/*
+datos_copias/
+
+# Datos de prueba de la copia de desarrollo (nunca al repositorio)
+datos-prueba/
+datos-prueba_copias/
+config.json
+
+# Archivos de prueba de los equipos (RMN, IR, EM…): nunca a GitHub
+pruebas-instrumentos/
+
+# Versión portátil (npm run empaquetar): se genera, no va a git
+/portable/
+
+# Ronda 16: solo va al repositorio lo necesario para instalar y usar SVNote
+# Ficheros de trabajo del autor
+PROGRESO.md
+CLAUDE.md
+INFORME_CHEMNOTEBOOK.md
+MIGRACION_AUDIT.md
+RESUMEN_PROYECTO.md
+# Configuración local
+server/config.mjs
+.env*
+# Fuentes de la demo y artículos
+docs/demo-articulos.md
+docs/formato-demo/
+articulos/
+*.pdf
+# Documentación vieja, borradores y medidas
+docs/historico/
+docs/maqueta/
+docs/medidas-*.json
+# Temporales, capturas y comprobaciones personales
+*.tmp
+*.tmp.*
+tmp/
+*.bak
+capturas/
+*.png
+*.jpg
+*.jpeg
+!public/**/*.png
+!public/**/*.jpg
+scripts/medir.mjs
+scripts/prueba-final.mjs
+scripts/lib/foto-estilos.mjs
+app/registro.txt
+errores-copias.txt

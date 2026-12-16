@@ -1,0 +1,29 @@
+.labpage { max-width: 980px; margin: 0 auto; padding: 0 24px 48px; color: var(--color-text); }
+.labpage-empty { padding: 48px; text-align: center; color: var(--color-text-secondary); }
+
+.labpage-band {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 -24px 16px; padding: 6px 24px;
+  background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-border);
+  font-size: 13px; color: var(--color-text-secondary);
+}
+.labpage-band-actions { margin-left: auto; display: flex; gap: 6px; }
+.labpage-band-btn {
+  height: 26px; padding: 0 10px; border-radius: 6px; font-size: 13px;
+  border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.labpage-band-btn:hover { background: var(--color-hover-soft); }
+
+.labpage-full > .labpage-band { margin: 0 0 8px; position: sticky; top: 0; z-index: 5; }
+/* Lo que cambia datos no sale (los campos ya son readOnly / disabled) */
+.page-readonly .panel-content .fa-btn,
+.page-readonly .panel-content .fa-icon-btn.danger,
+.page-readonly .panel-content button[class*="-add"],
+.page-readonly .panel-content button[class*="delete"],
+.page-readonly .panel-content button[class*="remove"],
+.page-readonly .panel-content .scope-card-actions,
+.page-readonly .panel-content .file-attach-empty { display: none !important; }
+.page-readonly .panel-content input[readonly],
+.page-readonly .panel-content textarea[readonly] { cursor: default; }

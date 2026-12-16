@@ -1,0 +1,537 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-empty, .panel-no-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Bloque pegado arriba del contenedor .main-scroll al hacer scroll:
+   fila de moléculas («Datos de:») + fila de pestañas. Fondo opaco. */
+.panel-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-background-primary);
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.panel-frag-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  min-height: 36px;
+  padding: var(--space-1) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.panel-frag-label {
+  font-size: var(--text-12);
+  color: var(--color-text-secondary);
+  margin-right: var(--space-1);
+}
+.panel-frag-chip {
+  padding: 2px 10px;
+  border: 1px solid var(--color-border-field);
+  border-radius: var(--radius-chip);
+  font-size: var(--text-12);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+.panel-frag-chip:hover { border-color: var(--color-accent); }
+.panel-frag-chip.active {
+  background: var(--color-accent-bg);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+
+.panel-tabs {
+  --panel-tabs-height: 38px;
+  display: flex;
+  align-items: stretch;
+  height: var(--panel-tabs-height);
+  background: var(--color-bg-sidebar);
+  flex-shrink: 0;
+}
+
+.panel-element-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 0 16px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+}
+
+.panel-tabs-list {
+  display: flex;
+  align-items: stretch;
+  flex: 0 1 auto;
+  overflow-x: auto;
+  overflow-y: visible;
+  min-width: 0;
+}
+
+.panel-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+  position: relative;
+}
+
+.panel-tab:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.panel-tab.active {
+  color: var(--text);
+  background: var(--bg);
+  font-weight: 500;
+}
+
+.panel-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.panel-tab-add-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  background: var(--bg-panel);
+}
+
+.panel-tab-add {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.panel-tab-add:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.panel-tab.active {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.panel-tab-close {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  color: var(--text-muted);
+  opacity: 0.6;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.panel-tab-close:hover {
+  background: var(--bg-hover);
+  opacity: 1;
+}
+
+.panel-tab-add-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  padding-right: 8px;
+}
+
+.panel-tab-add {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--text-muted);
+  margin-left: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.panel-tab-add:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.panel-view-btn {
+  display: flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: white; font-size: 11px; font-weight: 500; color: var(--text-muted);
+  cursor: pointer; flex-shrink: 0; white-space: nowrap;
+}
+.panel-view-btn:hover { background: var(--bg-hover); color: var(--accent); border-color: var(--accent); }
+
+/* Sin overflow propio (un solo scroll: .main-scroll). El min-height garantiza
+   que siempre se pueda hacer scroll hasta que las pestañas lleguen arriba. */
+.panel-content {
+  min-height: calc(100vh - 76px); /* 100vh − (fila de moléculas + fila de pestañas) */
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+
+.panel-manage-menu {
+  min-width: 220px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.10);
+  padding: 4px;
+}
+.panel-manage-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 12px 4px;
+}
+.panel-manage-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: default;
+}
+.panel-manage-row:hover { background: var(--bg-hover); }
+.panel-manage-label { flex: 1; font-size: 12px; color: var(--text); }
+.panel-manage-del {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 2px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+}
+.panel-manage-row:hover .panel-manage-del { opacity: 1; }
+.panel-manage-del:hover { color: var(--color-danger); background: var(--color-danger-bg); }
+
+.panel-formula {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-left: auto;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Panel de pestañas — estilo de la maqueta
+   Estas reglas van al final y sustituyen a las anteriores.
+   ════════════════════════════════════════════════════════════════════ */
+.panel-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #FFFFFF;
+  border-top: 1px solid var(--color-border);       /* #E4E2DC */
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+}
+.panel-sticky-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 8px 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Fila 1: «Datos de:» + chips de molécula */
+.panel-frag-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 0;
+  padding: 0;
+  border-bottom: none;
+}
+.panel-frag-label { font-size: 12px; color: var(--color-text-secondary); margin-right: 2px; }
+.panel-frag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 400;
+  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+  color: var(--color-text);
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.panel-frag-chip:hover { border-color: var(--color-border-field); }
+.panel-frag-chip.active {
+  border-color: var(--color-accent);                 /* #13795B */
+  background: var(--color-accent-bg);                /* #E3F1EA */
+  color: var(--color-accent-text);                   /* #0E5E46 */
+  font-weight: 600;
+}
+.chip-sq { width: 7px; height: 7px; border-radius: 2px; flex-shrink: 0; }
+.chip-sq--reaction { background: var(--color-text-secondary); }  /* #5F5E5A */
+.chip-sq--reactant { background: var(--color-progress); }        /* #1D5FD1 */
+.chip-sq--product  { background: var(--color-accent); }          /* #13795B */
+.chip-sq--other    { background: var(--color-text-secondary); }
+
+/* Fila 2: pestañas como texto */
+.panel-tabs {
+  display: flex;
+  align-items: center;
+  height: auto;
+  background: transparent;
+  border: none;
+  gap: 2px;
+}
+.panel-tabs-list { display: flex; align-items: stretch; overflow-x: auto; min-width: 0; flex: 0 1 auto; }
+.panel-tab,
+.panel-tab.active {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 0 4px 0 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.panel-tab:hover { background: transparent; color: var(--color-text); }
+.panel-tab.active {
+  color: var(--color-text);
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-accent);
+}
+.panel-tab.active::after { display: none; }
+.panel-tab-close {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+  opacity: .45;
+  background: transparent;
+}
+.panel-tab:hover .panel-tab-close { opacity: 1; }
+.panel-tab-close:hover { background: var(--color-hover-soft); }
+
+.panel-tab-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  height: 32px;
+  padding: 0 8px;
+  margin-left: 6px;
+  border-radius: 6px;
+  color: var(--color-accent-text);
+  font-weight: 500;
+  font-size: 13px;
+  background: transparent;
+  white-space: nowrap;
+}
+.panel-tab-add:hover { background: var(--color-hover-soft); color: var(--color-accent-text); }
+.panel-tabs-spacer { flex: 1; }
+.tab-save { font-size: 12px; white-space: nowrap; padding-right: 2px; }
+.tab-save-ok    { color: var(--color-accent-text); }
+.tab-save-busy  { color: var(--color-text-secondary); }
+.tab-save-error { color: var(--color-danger); font-weight: 600; }
+
+/* Contenido de la pestaña — UN SOLO contenedor para todas.
+   Ojo: .panel es flex en columna. Con «margin: 0 auto» y sin width, un hijo de flex
+   NO se estira: encoge al ancho de su contenido y queda centrado (era el fallo de
+   Notas y Scope). Por eso: width 100% + align-self stretch + texto a la izquierda. */
+.panel-content {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  align-self: stretch;
+  padding: 22px 40px 80px;
+  min-height: calc(100vh - 96px); /* 100vh − altura del bloque sticky */
+  box-sizing: border-box;
+  text-align: left;
+  background: #FFFFFF;
+}
+
+/* Ventana «Añadir pestaña» */
+.atm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2700;
+  background: rgba(31, 30, 27, .18);
+}
+.atm {
+  position: fixed;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(480px, 92vw);
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-dialog);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.atm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.atm-title { font-size: 15px; font-weight: 600; color: var(--color-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atm-close { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: var(--color-text-secondary); }
+.atm-close:hover { background: var(--color-hover-soft); }
+.atm-search {
+  display: flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 10px;
+  border: 1px solid var(--color-border-field); border-radius: var(--radius-control);
+  color: var(--color-text-secondary);
+}
+.atm-search input { flex: 1; font-size: 13px; color: var(--color-text); background: transparent; }
+.atm-group { display: flex; flex-direction: column; gap: 6px; }
+.atm-group-title { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--color-text-secondary); }
+.atm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.atm-item {
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 6px;
+  background: #FFFFFF;
+  font-size: 12px;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atm-item:hover { background: var(--color-hover-soft); }
+.atm-item--restore {
+  background: var(--color-restore-bg);
+  border-color: var(--color-restore-border);
+  color: var(--color-accent-text);
+}
+.atm-empty { font-size: 13px; color: var(--color-text-secondary); text-align: center; padding: 12px; }
+.atm-note { font-size: 12px; color: var(--color-text-secondary); }
+
+@media (max-width: 720px) {
+  .panel-sticky-inner { padding: 8px 16px 0; }
+  .panel-content { padding: 18px 16px 60px; }
+  .atm-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Texto del chip ya recortado a ~22 caracteres (nombre completo en el title) */
+.panel-frag-chip { max-width: none; }
+.chip-text { white-space: nowrap; }
+
+/* ════ Barra sticky y «Añadir pestaña» con los valores de la maqueta ════ */
+.panel-sticky .i, .atm .i { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.panel-tabs { align-items: flex-end; gap: 2px; }
+.panel-tabs-list { align-items: flex-end; gap: 2px; }
+.panel-tab, .panel-tab.active { padding: 0 0 0 12px; font-size: 14px; }
+.panel-tab-close { margin: 0 4px 0 4px; }
+.panel-tab-add { margin-bottom: 3px; margin-left: 0; padding: 0 10px; font-size: 14px; }
+.tab-save { height: 36px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+
+.atm { padding: 12px; gap: 0; box-shadow: 0 18px 40px rgba(0, 0, 0, .18); border-radius: 12px; }
+.atm-head { margin-bottom: 8px; }
+.atm-title { font-size: 14px; font-weight: 600; }
+.atm-close { width: 28px; height: 28px; font-size: 18px; border-radius: 6px; }
+.atm-search { height: 34px; border-color: #C9C6BE; border-radius: 8px; }
+.atm-search input { font-size: 14px; }
+.atm-group { gap: 0; }
+.atm-group-title { padding: 10px 4px 4px; }
+.atm-grid { gap: 4px; }
+.atm-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  padding: 0 8px; font-size: 13px; border-color: #EEECE7;
+}
+.atm-item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atm-item-mark { font-size: 12px; flex: none; }
+.atm-item:hover { background: #F1F0EC; }
+.atm-item--restore:hover { background: #E3F1EA; }
+.atm-note { margin: 8px 4px 0; font-size: 12px; color: #5F5E5A; }
+
+/* Scope usa todo el ancho disponible (sin el máximo de 1040 px) */
+.panel-content.panel-content--wide { max-width: none; padding-left: 40px; padding-right: 40px; }
+@media (max-width: 720px) { .panel-content.panel-content--wide { padding-left: 16px; padding-right: 16px; } }
+
+/* Fondo blanco como en la maqueta (#FAFAF8 queda solo para tarjetas y cabeceras de tabla) */
+.panel { background: #FFFFFF; }
+
+/* ════ «✓ Guardado» SIEMPRE visible en la fila de pestañas ════
+   Con muchas pestañas, la lista no encogía lo bastante y empujaba el indicador fuera
+   de la fila (recortada por .main-scroll). Ahora la lista es lo único que encoge
+   (con scroll horizontal propio) y «+ Añadir pestaña» y el indicador tienen su hueco. */
+.panel-tabs { min-width: 0; width: 100%; }
+.panel-tabs-list { flex: 0 1 auto; min-width: 0; scrollbar-width: thin; }
+.panel-tab { flex: none; }
+.panel-tab-add { flex: none; }
+.panel-tabs-spacer { flex: 1 1 0; min-width: 8px; }
+.tab-save { flex: none; margin-left: auto; padding-left: 8px; }

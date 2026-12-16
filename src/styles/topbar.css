@@ -1,0 +1,119 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 48px;
+  padding: 0 var(--space-4);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: var(--text-17);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  flex-shrink: 0;
+}
+
+.topbar-search {
+  flex: 1;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-field);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--text-13);
+  text-align: left;
+  min-width: 0;
+}
+.topbar-search:hover { border-color: var(--color-accent); background: var(--color-bg); }
+.topbar-search-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.topbar-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-accent-bg);
+  color: var(--color-accent-text);
+  font-weight: 600;
+  font-size: var(--text-13);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.topbar-avatar:hover { box-shadow: 0 0 0 2px var(--color-accent-bg); }
+
+.topbar-user-head {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-1);
+}
+.topbar-user-name { font-size: var(--text-13); font-weight: 600; color: var(--color-text); }
+.topbar-user-email { font-size: var(--text-12); color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; }
+.topbar-user-prefix { margin-top: 4px; font-size: var(--text-12); color: var(--color-text-secondary); }
+.topbar-user-prefix strong { color: var(--color-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.topbar-user-sep { height: 1px; margin: var(--space-1) 0; background: var(--color-border); }
+.topbar-user-label { display: flex; align-items: center; gap: var(--space-2); padding: 4px var(--space-2) 2px; font-size: var(--text-12); color: var(--color-text-secondary); }
+.topbar-user-check { display: inline-flex; width: 14px; justify-content: center; color: var(--color-accent, #13795B); }
+.topbar-user-lang[aria-pressed='true'] { font-weight: 600; }
+
+@media (max-width: 720px) {
+  .topbar-search-text, .topbar-search-kbd { display: none; }
+  .topbar-search { flex: 0 0 auto; }
+}
+
+.topbar { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4); }
+.brand { display: inline-flex; align-items: center; gap: 8px; }
+.brand-logo { flex-shrink: 0; display: block; }
+.brand-name { font-size: 15px; font-weight: 600; color: var(--color-text); letter-spacing: -0.1px; }
+.topbar-search {
+  justify-self: center;
+  width: 100%;
+  max-width: 520px;
+  height: 32px;
+  background: #FAFAF8;
+  border-color: var(--color-border);
+}
+.topbar-right { margin-left: 0; }
+
+.topbar { display: flex; height: 48px; gap: 12px; padding: 0 12px 0 16px; border-bottom: 1px solid #E4E2DC; }
+.brand { width: 236px; flex: none; gap: 8px; }
+.brand-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.topbar-search {
+  flex: 1 1 auto; justify-self: auto; max-width: 520px; height: 32px;
+  gap: 8px; padding: 0 10px; border: 1px solid #E4E2DC; border-radius: 8px;
+  background: #FAFAF8; color: #5F5E5A; font-size: 14px;
+}
+.topbar-search:hover { background: #ECEAE5; border-color: #E4E2DC; }
+.topbar-search-kbd { font-size: 11px; padding: 2px 6px; border: 1px solid #E4E2DC; border-radius: 4px; background: #FFFFFF; }
+.topbar-right { margin-left: auto; gap: 12px; }
+
+.i { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.topbar-ghost {
+  height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 10px;
+  border-radius: 8px; color: #1F1E1B; font-size: 14px;
+}
+.topbar-ghost:hover { background: #ECEAE5; }
+.topbar-avatar {
+  width: 32px; height: 32px; border-radius: 8px; background: transparent; box-shadow: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.topbar-avatar:hover { background: #ECEAE5; box-shadow: none; }
+.topbar-avatar-dot {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #13795B; color: #FFFFFF; font-weight: 600; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+}

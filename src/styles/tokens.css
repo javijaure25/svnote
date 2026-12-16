@@ -1,0 +1,78 @@
+/* ════════════════════════════════════════════════════════════════════
+   tokens.css — Sistema de diseño de SVNote
+   Única fuente de colores, tipografía, tamaños, radios y espaciados.
+   Se importa en main.jsx ANTES que global.css.
+   ════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --color-text: #1F1E1B;
+  --color-text-secondary: #5F5E5A;
+
+  --color-border: #E4E2DC;          /* separadores, tarjetas */
+  --color-border-field: #C9C6BE;    /* campos de formulario */
+
+  --color-bg: #FFFFFF;
+  --color-bg-subtle: #FAFAF8;
+  --color-bg-sidebar: #F6F5F2;
+  --color-bg-hover: #F0EEE9;
+  --color-hover-soft: #F1F0EC;        /* fondo al pasar el ratón por botones de texto */
+  --color-border-soft: #EEECE7;       /* bordes muy suaves (rejilla de «Añadir pestaña») */
+  --color-restore-bg: #F4FAF7;        /* pestaña recuperable (↺) */
+  --color-restore-border: #9FD3BC;
+  --color-background-primary: var(--color-bg); /* barra de pestañas sticky */
+
+  /* ── Acento (botones principales, estado completado) ── */
+  --color-accent: #13795B;
+  --color-accent-hover: #0F6A4F;
+  --color-accent-text: #0E5E46;     /* texto verde sobre fondo claro */
+  --color-accent-bg: #E3F1EA;       /* fondo verde suave */
+  --color-logo: #1D9E75;            /* SOLO para el logo */
+
+  --color-progress: #1D5FD1;        /* en curso / información */
+  --color-progress-bg: #E8EFFB;
+  --color-danger: #B42318;          /* fallida / error / borrar */
+  --color-danger-bg: #FCEBEA;
+  --color-warning: #C77700;         /* aviso / stock bajo */
+  --color-warning-bg: #FDF3E1;
+
+  /* ── Tipografía (no se descargan fuentes: si no están instaladas, se usa la del sistema) ── */
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;   /* datos, fórmulas e IDs: ÚNICA letra monoespaciada */
+
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-17: 17px;
+  --text-24: 24px;
+  --text-28: 28px;
+
+  --radius-chip: 6px;
+  --radius-control: 8px;            /* botones y campos */
+  --radius-card: 12px;              /* tarjetas y diálogos */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --shadow-popover: 0 8px 24px rgba(31, 30, 27, 0.12);
+  --shadow-dialog: 0 16px 48px rgba(31, 30, 27, 0.18);
+  --focus-ring: 2px solid #13795B;
+
+  /* ── Alias de las variables antiguas (el resto de hojas de estilo las usan) ── */
+  --bg: var(--color-bg);
+  --bg-sidebar: var(--color-bg-sidebar);
+  --bg-hover: var(--color-bg-hover);
+  --bg-panel: var(--color-bg-subtle);
+  --border: var(--color-border);
+  --text: var(--color-text);
+  --text-muted: var(--color-text-secondary);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --radius: var(--radius-control);
+  --font: var(--font-sans);
+}

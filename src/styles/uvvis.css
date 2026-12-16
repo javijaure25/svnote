@@ -1,0 +1,9 @@
+.uvvis { display: flex; flex-direction: column; gap: 10px; }
+.uvvis-header-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.uvvis-field-row { display: flex; align-items: center; gap: 8px; }
+.uvvis-field-row label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+.uvvis-field-row input { border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px; font-size: 12px; width: 120px; }
+.uvvis-chart { border: 1px solid var(--border); border-radius: var(--radius); background: white; padding: 8px 4px 0; }
+.uvvis-peaks-section { display: flex; flex-direction: column; gap: 6px; }
+.uvvis-peaks-header { display: flex; align-items: center; justify-content: space-between; }
+.uvvis-section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }

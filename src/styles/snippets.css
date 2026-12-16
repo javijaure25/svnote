@@ -1,0 +1,305 @@
+.notes-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.notes-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+}
+
+.notes-save-snippet {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: white;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.notes-save-snippet:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Snippet dropdown */
+.snippet-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 320px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+  z-index: 600;
+  margin-top: 2px;
+}
+
+.snippet-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.snippet-menu-icon {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.snippet-menu-filter {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--text);
+  background: transparent;
+}
+
+.snippet-menu-close {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.snippet-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+.snippet-item:last-child { border-bottom: none; }
+.snippet-item:hover { background: var(--bg-hover); }
+.snippet-item.focused { background: var(--bg-hover); }
+
+.snippet-item-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.snippet-item-preview {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.snippet-item-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+.snippet-item-badge.system { background: var(--bg-hover); color: var(--text-muted); }
+.snippet-item-badge.user   { background: var(--color-progress-bg); color: var(--color-progress); }
+
+/* Snippet manager modal */
+.snmgr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.snmgr-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.snmgr-box {
+  position: relative;
+  width: min(680px, 94vw);
+  max-height: 80vh;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.snmgr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.snmgr-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.snmgr-close {
+  width: 26px; height: 26px;
+  border: none; background: none;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.snmgr-close:hover { background: var(--bg-hover); }
+
+.snmgr-body {
+  overflow-y: auto;
+  flex: 1;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.snmgr-empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+}
+
+.snmgr-item {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.snmgr-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.snmgr-name {
+  flex: 1;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+}
+.snmgr-name:hover { border-color: var(--border); }
+.snmgr-name:focus { border-color: var(--accent); outline: none; background: white; }
+
+.snmgr-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px; height: 26px;
+  border: none; background: none;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.snmgr-del:hover { background: var(--color-danger-bg); color: var(--color-danger); }
+
+.snmgr-text {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--text);
+  resize: vertical;
+  min-height: 60px;
+}
+.snmgr-text:focus { border-color: var(--accent); outline: none; }
+
+.snmgr-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.snmgr-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.snmgr-add-btn:hover { background: var(--accent-hover); }
+
+/* Estado del guardado de snippets */
+.snmgr-status { padding: var(--space-2) var(--space-3); font-size: var(--text-12); border-bottom: 1px solid var(--color-border); }
+.snmgr-status-error { background: var(--color-danger-bg); color: var(--color-danger); }
+.snmgr-status-local { background: var(--color-warning-bg); color: var(--color-warning); }
+/* El menú «/» no se sale por abajo: flota con sombra */
+.snippet-menu { z-index: 50; box-shadow: var(--shadow-popover); }
+.snippet-menu-filter { flex: 1; font-size: var(--text-12); color: var(--color-text-secondary); font-family: var(--font-mono); }
+
+/* ════ Cuadros de texto de las pestañas (Notas, Procedimiento) ════
+   Todo el ancho del contenido (máx. 760 px, a la izquierda) y crecen con el texto. */
+.doc-textarea {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  min-height: 160px;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid #E4E2DC !important;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #1F1E1B;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+}
+.doc-textarea:focus { border-color: #13795B !important; }
+.notes-wrapper, .proc-root { max-width: 760px; }
+
+/* ════ Pestañas de texto ════
+   Notas, Procedimiento, Bibliografía y los textos de RMN/IR: el cuadro ocupa el 100 %
+   del contenedor (máx. 760 px), alineado a la izquierda, crece con el texto (mín. 160 px)
+   y no tiene asa de redimensionar. El aviso «/» va encima, también a la izquierda. */
+.notes-wrapper, .proc-root { width: 100%; max-width: 760px; margin-left: 0; margin-right: auto; align-items: stretch; }
+.doc-textarea { width: 100% !important; max-width: 760px; min-height: 160px !important; resize: none !important; overflow: hidden; margin: 0; }
+.doc-textarea--sm { min-height: 72px !important; font-size: 13px; padding: 10px 12px; }
+.doc-hint { font-size: 12px; color: #5F5E5A; padding: 0 0 6px; margin: 0; text-align: left; align-self: flex-start; }
+.doc-hint kbd { display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; border: 1px solid #E4E2DC; border-radius: 4px; font-size: 11px; background: #FAFAF8; color: #1F1E1B; font-family: var(--font-mono); }
+.notes-toolbar:empty { display: none; }

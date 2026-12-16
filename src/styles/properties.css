@@ -1,0 +1,10 @@
+.props-wrapper { display: flex; flex-direction: column; gap: 8px; }
+.props-empty { padding: 24px; text-align: center; color: var(--text-muted); font-size: 13px; }
+.props-note { font-size: 11px; color: var(--text-muted); font-style: italic; }
+.props-table { border-collapse: collapse; width: 100%; max-width: 480px; font-size: 13px; }
+.props-table tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+.props-label { padding: 7px 12px 7px 0; color: var(--text-muted); font-size: 12px; width: 180px; }
+.props-value { padding: 7px 0; font-weight: 500; color: var(--text); }
+.props-badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.props-badge.good { background: var(--color-accent-bg); color: var(--color-accent-text); }
+.props-badge.bad  { background: var(--color-danger-bg); color: var(--color-danger); }

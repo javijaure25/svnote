@@ -1,0 +1,146 @@
+.rmn-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.rmn-tabbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 0.5px solid var(--border);
+  margin: 6px 0 4px;
+}
+.rmn-tab-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.rmn-tab-item:hover:not(.active) { background: var(--bg-hover); }
+.rmn-tab-item.active { background: var(--bg); color: var(--text); border-bottom-color: var(--text); }
+.rmn-tab-remove {
+  margin-left: 6px;
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0;
+}
+.rmn-tab-item.active .rmn-tab-remove,
+.rmn-tab-item:hover .rmn-tab-remove {
+  opacity: 0.6;
+}
+.rmn-tab-remove:hover { opacity: 1 !important; }
+.rmn-tab-more {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.rmn-tab-more:hover { color: var(--text); }
+.rmn-freq-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+}
+.rmn-freq-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.rmn-freq-input {
+  width: 56px;
+  padding: 3px 6px;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 11px;
+  outline: none;
+}
+.rmn-freq-input:focus { border-color: var(--accent); }
+.rmn-add-popover {
+  width: 260px;
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.rmn-add-popover-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.rmn-add-popover-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.rmn-add-popover-input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  outline: none;
+  min-width: 0;
+}
+.rmn-add-popover-input-freq { flex: 0 0 56px; }
+.rmn-add-popover-input:focus { border-color: var(--accent); }
+.rmn-add-popover-btn {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.rmn-add-popover-btn:hover { opacity: 0.85; }
+.rmn-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+  margin-top: 4px;
+}
+.rmn-text {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-family: var(--font);
+  color: var(--text);
+  background: white;
+  resize: vertical;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.rmn-text { resize: none; overflow: hidden; font-size: 13px; line-height: 1.6; border-color: #E4E2DC; border-radius: 8px; }
+/* Frecuencia y disolvente del núcleo (los usa la SI) */
+.rmn-freq-input { width: 80px; }
+.rmn-solvent-input { width: 110px; }
+
+.rmn-freq-row { gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+.rmn-freq-label { font-size: 12px; color: var(--color-text-secondary, var(--text-muted)); white-space: nowrap; }
+.rmn-freq-input { height: 30px; box-sizing: border-box; padding: 4px 8px; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; background: white; color: var(--text); }
+.rmn-freq-label + .rmn-freq-input { margin-left: 0; }
+.rmn-freq-input + .rmn-freq-label { margin-left: -2px; }

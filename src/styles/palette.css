@@ -1,0 +1,79 @@
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2800;
+  background: rgba(31, 30, 27, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh var(--space-4) var(--space-4);
+}
+.palette {
+  width: 100%;
+  max-width: 620px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+}
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+.palette-input {
+  flex: 1;
+  font-size: var(--text-14);
+  color: var(--color-text);
+  background: transparent;
+}
+.palette-kbd, .topbar-search-kbd {
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  padding: 1px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+}
+.palette-list { overflow-y: auto; padding: var(--space-2); }
+.palette-empty { padding: var(--space-6); text-align: center; color: var(--color-text-secondary); font-size: var(--text-13); }
+.palette-group + .palette-group { margin-top: var(--space-2); }
+.palette-group-title {
+  font-size: var(--text-11);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  padding: var(--space-1) var(--space-2);
+}
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px var(--space-2);
+  border-radius: var(--radius-control);
+  font-size: var(--text-13);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.palette-item.active { background: var(--color-accent-bg); }
+.palette-item-icon { color: var(--color-text-secondary); flex-shrink: 0; }
+.palette-item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-item-hint {
+  font-size: var(--text-12);
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-item-enter { color: var(--color-accent-text); }

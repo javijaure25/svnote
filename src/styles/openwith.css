@@ -1,0 +1,16 @@
+.ow-split { display: inline-flex; align-items: center; }
+.ow-split .ow-main { border-radius: 4px 0 0 4px; }
+.ow-split .ow-more { width: 16px; border-radius: 0 4px 4px 0; }
+.ow-title { font-size: 11px; font-weight: 600; color: var(--text-muted); padding: 6px 10px 4px; text-transform: uppercase; letter-spacing: .03em; }
+.ow-empty { font-size: 12px; color: var(--text-muted); padding: 4px 10px 6px; line-height: 1.35; }
+.ow-pref { color: var(--color-accent); font-size: 12px; }
+.ow-remember { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; padding: 6px 10px 8px; cursor: pointer; line-height: 1.35; }
+.ow-remember input { margin-top: 2px; }
+
+.ows-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.ows-row:last-child { border-bottom: none; }
+.ows-row > span:first-child { width: 130px; flex-shrink: 0; }
+.ows-row select { flex: 1; min-width: 0; }
+.ows-prog { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.ows-prog .ows-path { flex: 1; min-width: 0; font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ows-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }

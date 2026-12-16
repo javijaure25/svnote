@@ -1,0 +1,25 @@
+.tga { display: flex; flex-direction: column; gap: 10px; }
+
+.tga-upload-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.tga-upload-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border: 1px dashed var(--border); border-radius: 4px;
+  background: white; font-size: 12px; color: var(--text-muted); cursor: pointer;
+}
+.tga-upload-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.tga-filename {
+  font-size: 11px; color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.tga-mini-chart {
+  border: 1px solid var(--border); border-radius: 6px;
+  background: white; padding: 6px 4px 0;
+}
+.tga-conditions { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.tga-field { display: flex; flex-direction: column; gap: 3px; }
+.tga-field label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-muted); }
+.tga-field input { border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px; font-size: 12px; color: var(--text); }
+.tga-field input:focus { border-color: var(--accent); }

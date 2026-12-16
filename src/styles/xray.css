@@ -1,0 +1,22 @@
+.xray { display: flex; flex-direction: column; gap: 10px; }
+
+.xray-upload-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.xray-upload-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border: 1px dashed var(--border); border-radius: 4px;
+  background: white; font-size: 12px; color: var(--text-muted); cursor: pointer;
+}
+.xray-upload-btn:hover { border-color: var(--accent); color: var(--accent); }
+.xray-filename { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+.xray-icon-btn { display: inline-flex; align-items: center; padding: 4px; border: 1px solid var(--border); border-radius: 3px; background: white; cursor: pointer; color: var(--text-muted); }
+.xray-icon-btn:hover { background: var(--bg-hover); }
+.xray-ext-link { font-size: 11px; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.xray-section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); margin-bottom: 2px; }
+.xray-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.xray-field { display: flex; flex-direction: column; gap: 3px; }
+.xray-field label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-muted); }
+.xray-field input, .xray-field select { border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px; font-size: 12px; color: var(--text); width: 100%; box-sizing: border-box; }
+.xray-field input:focus, .xray-field select:focus { border-color: var(--accent); }
+.xray-input-readonly { background: var(--bg-panel) !important; color: var(--text-muted) !important; cursor: default; }
+.xray-ccdc-link { font-size: 11px; color: var(--accent); text-decoration: none; white-space: nowrap; padding: 4px 6px; border: 1px solid var(--border); border-radius: 3px; }
+.xray-ccdc-link:hover { background: var(--bg-hover); }

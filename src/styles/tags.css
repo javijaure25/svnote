@@ -1,0 +1,41 @@
+.tag-input-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.tag-autocomplete {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 160px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  z-index: 500;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.tag-ac-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 5px 10px;
+  border: none;
+  background: none;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+.tag-ac-item:hover { background: var(--bg-hover); }
+
+.tag-ac-count {
+  font-size: 10px;
+  color: var(--text-muted);
+  background: var(--bg-hover);
+  border-radius: 8px;
+  padding: 1px 5px;
+}

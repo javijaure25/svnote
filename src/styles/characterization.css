@@ -1,0 +1,198 @@
+.charz-split {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.charz-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.charz-col-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+
+.charz-table {
+  border-collapse: collapse;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 12px;
+  background: white;
+}
+
+.charz-table th, .charz-table td {
+  border: 1px solid var(--border);
+  padding: 0;
+  background: white;
+}
+
+.charz-table th {
+  background: var(--bg-panel);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.charz-td-label {
+  background: var(--bg-panel);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+  padding: 6px 8px;
+  white-space: nowrap;
+  width: 130px;
+}
+
+.charz-td-label-edit {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+
+.charz-td-label-edit:focus { background: white; }
+
+.charz-td-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+}
+
+.charz-td-input:focus { background: var(--color-bg-subtle); }
+
+.charz-td-action {
+  width: 30px;
+  text-align: center;
+  background: transparent !important;
+}
+
+.charz-x, .charz-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: none;
+  border-radius: 3px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.charz-x:hover { background: var(--color-danger-bg); color: var(--color-danger); }
+.charz-open:hover { background: rgba(19, 121, 91, 0.12); color: var(--accent); }
+
+.charz-add-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.charz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.charz-chip:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.charz-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.charz-rxn-name {
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.charz-rxn-yield {
+  padding: 6px 8px;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.charz-td-section {
+  padding: 6px 4px 2px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.charz-select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background: white;
+}
+
+.charz-hrms-preview {
+  padding: 6px 8px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* La caracterización arriba y «Aparece en» debajo, a todo el ancho, en la página de
+   reacción y en la ficha del Scope. Los campos son de UNA línea (32 px); solo los textos largos
+   (Notas, Procedimiento, texto pegado de RMN/IR/HRMS) son cuadros grandes que crecen. */
+.charz-table td { vertical-align: middle; }
+.charz-td-label { white-space: normal; text-align: left; vertical-align: middle; }
+.charz-td-input { display: block; height: 32px; box-sizing: border-box; line-height: 20px; font-family: inherit; text-overflow: ellipsis; }
+.charz-with-btn { display: flex; align-items: center; gap: 4px; padding-right: 4px; }
+.charz-with-btn .charz-td-input { flex: 1; min-width: 0; }
+.charz-calc-btn {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  height: 24px; padding: 0 8px; border: 1px solid var(--border); border-radius: 4px;
+  background: white; color: var(--text-muted); font-size: 11px; cursor: pointer; white-space: nowrap;
+}
+.charz-calc-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.charz-calc-btn:disabled { opacity: 0.45; cursor: default; }

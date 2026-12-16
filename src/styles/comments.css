@@ -1,0 +1,21 @@
+.cmt { max-width: 860px; margin: 24px auto 40px; padding: 0 24px; }
+.cmt-title { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; margin: 0 0 10px; color: var(--color-text); }
+.cmt-n { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); }
+.cmt-dim { font-size: 12px; color: var(--color-text-secondary); }
+.cmt-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.cmt-item { padding: 8px 0; border-bottom: 1px solid var(--color-border); }
+.cmt-head { display: flex; align-items: baseline; gap: 6px; font-size: 13px; }
+.cmt-actions { margin-left: auto; display: flex; gap: 2px; }
+.cmt-icon { border: 0; background: transparent; color: var(--color-text-secondary); padding: 3px; border-radius: 4px; cursor: pointer; }
+.cmt-icon:hover { background: var(--color-bg-secondary, #f2f2f2); color: var(--color-text); }
+.cmt-text { margin: 4px 0 0; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmt-input { width: 100%; min-height: 64px; resize: vertical; font: inherit; font-size: 13px; box-sizing: border-box; }
+.cmt-buttons { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; }
+.cmt-buttons .cmt-dim { margin-right: auto; }
+.cmt-count { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--color-border); background: transparent; border-radius: 12px; padding: 2px 9px; font-size: 12px; color: var(--color-text-secondary); cursor: pointer; flex: none; }
+.cmt-count:hover { color: var(--color-text); background: var(--color-bg-secondary, #f2f2f2); }
+.cv-title-row { display: flex; align-items: center; gap: 10px; }
+.cv-title-row .cv-title { flex: 1; min-width: 0; }
+/* La sección (y su caja de texto) usa todo el ancho disponible, hasta 860 px */
+.cmt { width: 100%; box-sizing: border-box; align-self: stretch; }
+.cmt .ui-input.cmt-input { width: 100%; max-width: none; display: block; }

@@ -1,0 +1,13 @@
+.block {
+  outline: none;
+  padding: 3px 2px;
+  margin: 2px 0;
+  line-height: 1.5;
+  min-height: 1.5em;
+}
+
+.block:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  pointer-events: none;
+}
